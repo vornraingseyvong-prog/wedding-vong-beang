@@ -20,8 +20,23 @@
     @media (min-width:520px) {
       .phone-viewport { height:min(94vh, 844px); width:calc(min(94vh, 844px) * 9 / 16); max-width:430px; border-radius:34px; }
     }
-    .page-layer { position:absolute; inset:0; width:100%; height:100%; transition:opacity 0.7s cubic-bezier(.22,1,.36,1), visibility 0.7s ease; }
+    .page-layer { position:absolute; inset:0; width:100%; height:100%; transition:opacity 0.9s cubic-bezier(.22,1,.36,1), visibility 0.9s ease; }
     .page-layer.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .cover-bg-photo { transition:transform 1.3s cubic-bezier(.22,.61,.36,1), filter 1.3s ease; will-change:transform; }
+    .cover-fg-frame { transition:transform 1.3s cubic-bezier(.22,.61,.36,1), opacity 1.05s ease, filter 1.15s ease; will-change:transform,opacity; }
+    .opening-3d .cover-bg-photo { transform:scale(1.22) translateY(-8px) !important; filter:brightness(1.16); }
+    .opening-3d .cover-fg-frame { transform:scale(1.48) !important; opacity:0; filter:blur(3px); }
+    .env-bg-photo { will-change:transform; transition:transform 1.05s cubic-bezier(.22,.61,.36,1), filter 1.05s ease; }
+    .env-fg-frame { will-change:transform,opacity; transition:transform 1.05s cubic-bezier(.22,.61,.36,1), opacity 0.9s ease; }
+    @keyframes envCamRoll { 0%{transform:scale(1.0) translateY(8px)} 100%{transform:scale(1.15) translateY(-8px)} }
+    @keyframes envFrameRoll { 0%{transform:scale(1.14);opacity:0.75} 30%{transform:scale(1.01);opacity:1} 100%{transform:scale(1.06);opacity:1} }
+    .env-roll-in { animation:envCamRoll 6.8s cubic-bezier(.22,.61,.36,1) forwards; }
+    .env-frame-roll { animation:envFrameRoll 6.8s cubic-bezier(.22,.61,.36,1) forwards; }
+    .p2-exiting .env-bg-photo { transform:scale(1.25) !important; filter:brightness(1.18); }
+    .p2-exiting .env-fg-frame { transform:scale(1.45) !important; opacity:0 !important; }
+    .p2-exiting #env3dStage { opacity:0.25; transition:opacity 0.9s ease; }
+    #page-3 .card-scroller { transform:scale(0.96); opacity:0.4; transition:transform 1.05s cubic-bezier(.16,1,.3,1), opacity 0.9s ease; }
+    #page-3.p3-arrived .card-scroller { transform:scale(1); opacity:1; }
     .scrollbar-none::-webkit-scrollbar { display:none; }
     .scrollbar-none { -ms-overflow-style:none; scrollbar-width:none; }
 
@@ -136,9 +151,9 @@
       <section id="page-1" class="page-layer z-20">
     <div class="relative w-full h-full overflow-hidden">
       <!-- 100% Real Untouched Pre-Wedding Photo (White Gown & Black Suit) behind 3D Crystal Aurora Frame -->
-      <img src="./photos/04_studio_white_gown.jpg" alt="Vong &amp; Beang" class="absolute inset-0 w-full h-full object-cover" style="object-position:50% 28%;">
+      <img src="./photos/04_studio_white_gown.jpg" alt="Vong &amp; Beang" class="cover-bg-photo absolute inset-0 w-full h-full object-cover" style="object-position:50% 28%;">
       <div class="absolute inset-0 bg-gradient-to-b from-[#160a2e]/25 via-transparent to-[#160a2e]/84 pointer-events-none"></div>
-      <img src="./assets/aurora_cover_frame.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-10 select-none">
+      <img src="./assets/aurora_cover_frame.png" alt="" class="cover-fg-frame absolute inset-0 w-full h-full object-cover pointer-events-none z-10 select-none">
 
       <div id="coverTiltCard" class="relative z-20 w-full h-full flex flex-col items-center justify-between pt-14 pb-6 px-5 transition-transform duration-200">
         <div class="text-center space-y-1.5">
@@ -152,14 +167,14 @@
             <span id="guestNameDisplay" class="font-kh-royal text-sm text-white">ភ្ញៀវកិត្តិយស</span>
           </div>
           <button type="button" class="cta-btn px-7 py-2.5 rounded-full font-kh-royal text-xs cursor-pointer" onclick="openInvitation()">
-            💎 បើកសំបុត្រ 3D &amp; បើកភ្លេងការ
+            ✦ បើកសំបុត្រ 3D &amp; បើកភ្លេងការ ✦
           </button>
         </div>
       </div>
     </div></section>
 
       <!-- PAGE 2: 3D ENVELOPE / GATE REVEAL -->
-      <section id="page-2" class="page-layer is-hidden z-20" onclick="switchPage(3,true)">
+      <section id="page-2" class="page-layer is-hidden z-20" onclick="enterPage3()">
     <div id="env3dStage" class="relative w-full h-full flex flex-col items-center justify-between py-14 px-5 text-center cursor-pointer">
       <div class="w-[106px] h-[106px] monogram-float"><svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -380,25 +395,32 @@
         <span class="opacity-70 text-[10px]">03 / 06</span>
       </div>
     </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/07_studio_uniform_gown.jpg')">
+      <img src="./photos/07_studio_uniform_gown.jpg" alt="Uniform & White Gown" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Uniform & White Gown</span>
+        <span class="opacity-70 text-[10px]">04 / 06</span>
+      </div>
+    </div>
     <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/02_ta_prohm_garden.jpg')">
       <img src="./photos/02_ta_prohm_garden.jpg" alt="Ta Prohm Ruins" class="w-full aspect-[4/5] object-cover block">
       <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
         <span class="font-en-script text-base leading-none">Ta Prohm Ruins</span>
-        <span class="opacity-70 text-[10px]">04 / 06</span>
+        <span class="opacity-70 text-[10px]">05 / 06</span>
       </div>
     </div>
     <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/04_studio_white_gown.jpg')">
       <img src="./photos/04_studio_white_gown.jpg" alt="White Gown Portrait" class="w-full aspect-[4/5] object-cover block">
       <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
         <span class="font-en-script text-base leading-none">White Gown Portrait</span>
-        <span class="opacity-70 text-[10px]">05 / 06</span>
+        <span class="opacity-70 text-[10px]">06 / 06</span>
       </div>
     </div>
     <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/05_studio_pink.jpg')">
       <img src="./photos/05_studio_pink.jpg" alt="Traditional Pink Khmer" class="w-full aspect-[4/5] object-cover block">
       <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
         <span class="font-en-script text-base leading-none">Traditional Pink Khmer</span>
-        <span class="opacity-70 text-[10px]">06 / 06</span>
+        <span class="opacity-70 text-[10px]">07 / 06</span>
       </div>
     </div></div>
       </div>
@@ -467,6 +489,7 @@
 
   let currentPage = 1;
   let envTimer = null;
+  let isTransitioning = false;
   let musicStarted = false;
   let userMuted = false;
   let fadeInt = null;
@@ -479,7 +502,8 @@
     if (!musicBtn) return;
     const playing = song && !song.paused && !song.muted;
     musicBtn.classList.toggle('music-playing', playing);
-    musicBtn.textContent = playing ? '♪' : '🔇';
+    musicBtn.textContent = '♪';
+    musicBtn.style.opacity = playing ? '1' : '0.52';
   }
 
   function startAudio(withChime) {
@@ -520,22 +544,48 @@
     if (el) el.textContent = gName;
   }
 
-  // Open CTA: plays chime + Khmer wedding song continuously across 1 -> 2 -> 3 + triggers 3D cover/envelope transition
+  // Open CTA: plays chime + Khmer wedding song continuously across 1 -> 2 -> 3 + smooth camera dolly-in transition
   window.openInvitation = function () {
     userMuted = false;
     startAudio(true);
+    if (isTransitioning || currentPage !== 1) return;
+    isTransitioning = true;
     const p1 = document.getElementById('page-1');
     if (p1) p1.classList.add('opening-3d');
     setTimeout(() => {
-      if (p1) p1.classList.remove('opening-3d');
       window.switchPage(2, true);
-    }, 650);
+      setTimeout(() => {
+        if (p1) p1.classList.remove('opening-3d');
+        isTransitioning = false;
+      }, 380);
+    }, 1120);
+  };
+
+  window.enterPage3 = function () {
+    if (isTransitioning || currentPage !== 2) return;
+    if (envTimer) { clearTimeout(envTimer); envTimer = null; }
+    isTransitioning = true;
+    const p2 = document.getElementById('page-2');
+    if (p2) p2.classList.add('p2-exiting');
+    setTimeout(() => {
+      window.switchPage(3, true);
+      setTimeout(() => {
+        if (p2) p2.classList.remove('p2-exiting');
+        isTransitioning = false;
+      }, 380);
+    }, 900);
   };
 
   window.switchPage = function (n, ensureAudio) {
     if (envTimer) { clearTimeout(envTimer); envTimer = null; }
     if (ensureAudio) startAudio(false);
     currentPage = n;
+    const p1 = document.getElementById('page-1');
+    const p2 = document.getElementById('page-2');
+    const p3 = document.getElementById('page-3');
+    if (n === 1 && p1) p1.classList.remove('opening-3d');
+    if (n === 2 && p2) p2.classList.remove('p2-exiting');
+    if (p3) p3.classList.remove('p3-arrived');
     [1, 2, 3].forEach(i => {
       const sec = document.getElementById('page-' + i);
       const btn = document.getElementById('navBtn' + i);
@@ -549,13 +599,17 @@
         void env.offsetWidth;
         setTimeout(() => env.classList.add('env-opened'), 350);
       }
+      const envPhoto = document.querySelector('#page-2 .env-bg-photo');
+      if (envPhoto) { envPhoto.classList.remove('env-roll-in'); void envPhoto.offsetWidth; envPhoto.classList.add('env-roll-in'); }
+      const envFrame = document.querySelector('#page-2 .env-fg-frame');
+      if (envFrame) { envFrame.classList.remove('env-frame-roll'); void envFrame.offsetWidth; envFrame.classList.add('env-frame-roll'); }
       const pb = document.getElementById('envProgress');
       if (pb) { pb.classList.remove('progress-run'); void pb.offsetWidth; pb.classList.add('progress-run'); }
-      envTimer = setTimeout(() => { if (currentPage === 2) window.switchPage(3, true); }, 5800);
+      envTimer = setTimeout(() => { if (currentPage === 2) window.enterPage3(); }, 6400);
     }
     if (n === 3) {
       const sc = document.getElementById('cardScroller');
-      if (sc) { sc.scrollTop = 0; requestAnimationFrame(updateScroll3D); }
+      if (sc) { sc.scrollTop = 0; requestAnimationFrame(() => { if (p3) p3.classList.add('p3-arrived'); updateScroll3D(); }); }
       updateCountdown();
     }
   };

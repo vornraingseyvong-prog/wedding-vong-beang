@@ -54,20 +54,76 @@
 
     .page-layer {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      transition: opacity 0.78s cubic-bezier(0.22,1,0.36,1), visibility 0.78s ease;
+      transition: opacity 0.95s cubic-bezier(0.22,1,0.36,1), visibility 0.95s ease;
     }
     .page-layer.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     #goldFlash {
       position: absolute; inset: 0; z-index: 55; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(255,250,224,0.97) 0%, rgba(238,188,68,0.85) 55%, rgba(255,244,196,0.95) 100%);
-      transition: opacity 0.45s ease;
+      background: radial-gradient(circle at 50% 48%, rgba(255,252,232,0.92) 0%, rgba(244,202,92,0.68) 52%, rgba(255,244,200,0.88) 100%);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    #goldFlash.flash-on { opacity: 1; }
+    #goldFlash.flash-on { opacity: 0.78; }
 
-    /* Brand-new Nano Banana Layered Botanical Motion */
-    .nb-stage { position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    /* Cinematic Camera Roll-In Rigs (separate from idle Ken Burns so there is ZERO snap on click) */
+    .cam-rig {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform: scale(1) translate3d(0,0,0);
+      will-change: transform, opacity, filter;
+      transition: transform 1.45s cubic-bezier(0.22, 0.61, 0.36, 1), filter 1.45s ease, opacity 1.15s ease;
+    }
+    .cam-ui {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
+      will-change: transform, opacity;
+    }
+    .nb-stage {
+      position: absolute; inset: 0; pointer-events: none; z-index: 12; overflow: hidden;
+      transform-origin: 50% 48%;
+      will-change: transform, opacity, filter;
+      transition: transform 1.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.15s ease, filter 1.25s ease;
+    }
     .nb-layer { position: absolute; pointer-events: none; user-select: none; will-change: transform, filter; }
+
+    /* Page 1 -> Page 2: Camera Flies Smoothly Through the Banana Archway */
+    #phone-page-1.p1-dolly-in .cam-rig {
+      transform: scale(1.24) translate3d(0, -10px, 0);
+      filter: brightness(1.16) contrast(1.04);
+    }
+    #phone-page-1.p1-dolly-in #coverLayers {
+      transform: scale(1.56) translate3d(0, 12px, 0);
+      opacity: 0;
+      filter: blur(3px) brightness(1.15);
+    }
+    #phone-page-1.p1-dolly-in .cam-ui {
+      transform: scale(0.92) translate3d(0, 18px, 0);
+      opacity: 0;
+    }
+
+    /* Page 2 -> Page 3: Camera Smoothly Pushes Through Envelope Archway Into Card */
+    #phone-page-2.p2-dolly-in .cam-rig {
+      transform: scale(1.22) translate3d(0, -8px, 0);
+      filter: brightness(1.18);
+    }
+    #phone-page-2.p2-dolly-in #envLayers {
+      transform: scale(1.48) translate3d(0, 8px, 0);
+      opacity: 0;
+      filter: blur(2.5px);
+    }
+    #phone-page-2.p2-dolly-in .cam-ui {
+      transform: scale(1.06) translate3d(0, -14px, 0);
+      opacity: 0;
+    }
+
+    /* Page 3 Card Smooth Camera Settle Arrival */
+    #phone-page-3 .card-arrival-wrap {
+      position: relative; width: 100%; height: 100%;
+      transform: scale(0.955); opacity: 0.4;
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.95s ease;
+      will-change: transform, opacity;
+    }
+    #phone-page-3.p3-arrived .card-arrival-wrap {
+      transform: scale(1); opacity: 1;
+    }
 
     @keyframes leafSwayL { 0%,100%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(2.4deg) scale(1.015)} }
     @keyframes leafSwayR { 0%,100%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(-2.4deg) scale(1.015)} }
@@ -93,8 +149,17 @@
     }
 
     @keyframes kenBurnsCover { 0%{transform:scale(1.01)} 50%{transform:scale(1.08) translateY(-6px)} 100%{transform:scale(1.01)} }
-    @keyframes kenBurnsEnvelope { 0%{transform:scale(1.11);filter:brightness(1.22)} 32%{filter:brightness(1.02)} 100%{transform:scale(1.0);filter:brightness(1)} }
-    @keyframes mistPart { 0%{opacity:0.94;transform:scale(1)} 100%{opacity:0;transform:scale(1.18)} }
+    @keyframes cameraRollEnvelopePhoto {
+      0% { transform: scale(1.0) translate3d(0, 10px, 0) rotate(-0.45deg); filter: brightness(1.18); }
+      22% { filter: brightness(1.03); }
+      100% { transform: scale(1.16) translate3d(0, -10px, 0) rotate(0.35deg); filter: brightness(1.0); }
+    }
+    @keyframes cameraRollEnvelopeArch {
+      0% { transform: scale(1.15) translate3d(0, -4px, 0); opacity: 0.7; }
+      30% { transform: scale(1.01) translate3d(0, 0, 0); opacity: 1; }
+      100% { transform: scale(1.07) translate3d(0, 4px, 0); opacity: 1; }
+    }
+    @keyframes mistPart { 0%{opacity:0.92;transform:scale(1)} 100%{opacity:0;transform:scale(1.22)} }
     @keyframes dropFromTop {
       0%{opacity:0;transform:translateY(-36px) scale(0.93);filter:blur(3px) brightness(1.3)}
       75%{opacity:1;transform:translateY(2px) scale(1.02);filter:blur(0) brightness(1.05)}
@@ -113,11 +178,13 @@
     .cov-drop-5 { animation: dropFromTop 0.85s cubic-bezier(0.22,1,0.36,1) 1.38s both; }
 
     .cover-photo-anim { animation: kenBurnsCover 16s ease-in-out infinite; }
-    .envelope-photo-anim { animation: kenBurnsEnvelope 6.4s cubic-bezier(0.22,1,0.36,1) forwards; }
-    .env-mist-anim { animation: mistPart 2.1s ease-out forwards; }
-    .env-crest-anim { animation: dropFromTop 1.1s cubic-bezier(0.22,1,0.36,1) 0.35s both, crestBreath 3.6s ease-in-out 1.5s infinite; }
-    .env-text-anim { animation: dropFromTop 1.0s cubic-bezier(0.22,1,0.36,1) 0.9s both; }
-    .env-progress-anim { animation: progressSweep 6.4s linear forwards; transform-origin: left center; }
+    .envelope-photo-anim { animation: cameraRollEnvelopePhoto 7.4s cubic-bezier(0.22,0.61,0.36,1) forwards; }
+    .envelope-arch-anim { animation: cameraRollEnvelopeArch 7.4s cubic-bezier(0.22,0.61,0.36,1) forwards; }
+    .env-mist-anim { animation: mistPart 2.2s ease-out forwards; }
+    .env-crest-anim { animation: dropFromTop 1.15s cubic-bezier(0.22,1,0.36,1) 0.38s both, crestBreath 3.6s ease-in-out 1.55s infinite; }
+    .env-text-anim { animation: dropFromTop 1.05s cubic-bezier(0.22,1,0.36,1) 0.85s both; }
+    .env-progress-anim { animation: progressSweep 7.0s linear forwards; transform-origin: left center; }
+    .gallery-depth { transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), box-shadow 0.55s ease; will-change: transform; }
     .card-crest-breath { animation: crestBreath 4s ease-in-out infinite; }
     .play-pulse { animation: playPulse 2.0s ease-in-out infinite; }
     .play-ripple { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(255,224,122,0.88); pointer-events: none; animation: rippleRing 2.0s ease-out infinite; }
@@ -220,7 +287,7 @@
         <!-- PAGE 1: COVER — 100% BRAND-NEW NANO BANANA BANANA-ANGKOR ASSETS  -->
         <!-- ================================================================ -->
         <section id="phone-page-1" class="page-layer">
-          <div class="absolute inset-0 overflow-hidden bg-[#1a1f16]">
+          <div class="cam-rig overflow-hidden bg-[#1a1f16]">
             <img src="./photos/06_angkor_towers.jpg" alt="Vong Vorn Raingsey &amp; Beang Sivcheng at Angkor Wat"
                  class="w-full h-full object-cover cover-photo-anim" style="object-position:56% 42%;">
             <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/68"></div>
@@ -239,7 +306,7 @@
             <img src="./assets/nb/cover_banana_silver.png" alt="" class="nb-layer anim-banana-r" style="left:77.315%;top:14.323%;width:17.315%;height:19.271%;">
           </div>
 
-          <div class="relative h-full overflow-hidden z-20 flex flex-col items-center justify-between pt-14 pb-5 px-4">
+          <div class="cam-ui relative h-full overflow-hidden z-20 flex flex-col items-center justify-between pt-14 pb-5 px-4">
             <!-- Brand-New 3D Gold-Foil Khmer Title -->
             <div id="covTitleTop" class="w-[228px] mt-1 cov-drop-1 pointer-events-none">
               <svg viewBox="0 0 340 126" class="w-full h-auto block overflow-visible" xmlns="http://www.w3.org/2000/svg">
@@ -332,23 +399,23 @@
         </section>
 
         <!-- ================================================================ -->
-        <!-- PAGE 2: ENVELOPE — BRAND-NEW NANO BANANA ARCHWAY + BUTTERFLIES   -->
+        <!-- PAGE 2: ENVELOPE — CINEMATIC CAMERA ROLL-IN + PARALLAX ARCHWAY   -->
         <!-- ================================================================ -->
-        <section id="phone-page-2" class="page-layer is-hidden" onclick="switchPhonePage(3, true)">
-          <div class="absolute inset-0 overflow-hidden bg-[#1a1f16]">
+        <section id="phone-page-2" class="page-layer is-hidden" onclick="enterCardCinematic()">
+          <div class="cam-rig overflow-hidden bg-[#1a1f16]">
             <img src="./photos/03_angkor_doorway.jpg" alt="Vong Vorn Raingsey &amp; Beang Sivcheng"
                  id="envelopePhoto" class="w-full h-full object-cover" style="object-position:50% 26%;">
-            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/78"></div>
-            <div id="envMist" class="absolute inset-0 bg-gradient-to-b from-[#fffaf0]/95 via-[#fff7dc]/65 to-[#fff7dc]/20 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/38 via-transparent to-black/78"></div>
+            <div id="envMist" class="absolute inset-0 bg-gradient-to-b from-[#fffaf0]/92 via-[#fff7dc]/58 to-[#fff7dc]/15 pointer-events-none"></div>
           </div>
 
           <canvas id="canvasP2" class="absolute inset-0 w-full h-full pointer-events-none z-[14]"></canvas>
 
-          <div class="nb-stage">
-            <img src="./assets/nb/envelope_frame.png" alt="" class="nb-layer inset-0 w-full h-full object-cover">
+          <div class="nb-stage" id="envLayers">
+            <img id="envArchFrame" src="./assets/nb/envelope_frame.png" alt="" class="nb-layer inset-0 w-full h-full object-cover">
           </div>
 
-          <div class="relative h-full overflow-hidden z-20 flex flex-col items-center justify-between pt-20 pb-12 px-6 cursor-pointer">
+          <div class="cam-ui relative h-full overflow-hidden z-20 flex flex-col items-center justify-between pt-20 pb-12 px-6 cursor-pointer">
             <div id="envTopCrest" class="w-[116px] h-[116px] mt-1">
               <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -428,6 +495,7 @@
         <!-- PAGE 3: CARD — BRAND-NEW NANO BANANA SILK STATIONERY & ICONS     -->
         <!-- ================================================================ -->
         <section id="phone-page-3" class="page-layer is-hidden overflow-hidden">
+          <div class="card-arrival-wrap">
           <img src="./assets/nb/card_bg.jpg" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0">
 
           <div id="phoneScrollerP3" class="card-scroller scrollbar-none z-10 px-10">
@@ -642,26 +710,29 @@
                 <img src="./assets/nb/nav_gallery.png" class="w-11 h-11 mx-auto object-contain drop-shadow" alt="">
                 <h3 class="text-lg font-kh-royal text-[#8c5d00]">វិចិត្រសាល</h3>
                 <div class="space-y-1.5">
-                  <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/06_angkor_towers.jpg')">
-                    <img src="./photos/06_angkor_towers.jpg" alt="Angkor Wat Towers" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
+                  <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/06_angkor_towers.jpg')">
+                    <img src="./photos/06_angkor_towers.jpg" alt="Angkor Wat Towers" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-500">
                   </div>
                   <div class="grid grid-cols-2 gap-1.5">
-                    <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/01_angkor_carving.jpg')">
-                      <img src="./photos/01_angkor_carving.jpg" alt="Angkor Carving" class="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-300">
+                    <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/01_angkor_carving.jpg')">
+                      <img src="./photos/01_angkor_carving.jpg" alt="Angkor Carving" class="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/03_angkor_doorway.jpg')">
-                      <img src="./photos/03_angkor_doorway.jpg" alt="Angkor Doorway" class="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-300">
+                    <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/03_angkor_doorway.jpg')">
+                      <img src="./photos/03_angkor_doorway.jpg" alt="Angkor Doorway" class="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                   </div>
+                  <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/07_studio_uniform_gown.jpg')">
+                    <img src="./photos/07_studio_uniform_gown.jpg" alt="Uniform &amp; White Gown Portrait" class="w-full aspect-[4/5] object-cover object-top hover:scale-105 transition-transform duration-500">
+                  </div>
                   <div class="grid grid-cols-3 gap-1.5">
-                    <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/02_ta_prohm_garden.jpg')">
-                      <img src="./photos/02_ta_prohm_garden.jpg" alt="Ta Prohm Garden" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
+                    <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/02_ta_prohm_garden.jpg')">
+                      <img src="./photos/02_ta_prohm_garden.jpg" alt="Ta Prohm Garden" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/04_studio_white_gown.jpg')">
-                      <img src="./photos/04_studio_white_gown.jpg" alt="Studio White Gown" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
+                    <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/04_studio_white_gown.jpg')">
+                      <img src="./photos/04_studio_white_gown.jpg" alt="Studio White Gown" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-500">
                     </div>
-                    <div class="overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/05_studio_pink.jpg')">
-                      <img src="./photos/05_studio_pink.jpg" alt="Studio Pink Khmer" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
+                    <div class="gallery-depth overflow-hidden rounded-xl border border-[#b88212]/35 cursor-pointer" onclick="openLightbox('./photos/05_studio_pink.jpg')">
+                      <img src="./photos/05_studio_pink.jpg" alt="Studio Pink Khmer" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                   </div>
                 </div>
@@ -761,6 +832,7 @@
             <button type="button" title="ABA KHQR" aria-label="ABA KHQR" onclick="scrollCardToId('#payment')"><img src="./assets/nb/nav_qr.png" alt="QR"></button>
             <button type="button" title="Wish" aria-label="Wish" onclick="scrollCardToId('#wish')"><img src="./assets/nb/nav_wish.png" alt="Wish"></button>
           </div>
+          </div>
         </section>
       </div>
     </div>
@@ -776,7 +848,7 @@
       const KH = '០១២៣៤៥៦៧៨៩';
       const toKh = n => String(n).replace(/\d/g, d => KH[d]);
 
-      let currentPage = 1, envAutoTimer = null, revealObserver = null;
+      let currentPage = 1, envAutoTimer = null, revealObserver = null, isTransitioning = false, warpSpeed = 1.0;
       let musicStarted = false, userMuted = false, fadeInterval = null;
 
       const song = document.getElementById('weddingSong');
@@ -787,7 +859,8 @@
         if (!musicBtn) return;
         const playing = song && !song.paused && !song.muted;
         musicBtn.classList.toggle('music-playing', playing);
-        musicBtn.textContent = playing ? '♪' : '🔇';
+        musicBtn.textContent = '♪';
+        musicBtn.style.opacity = playing ? '1' : '0.52';
       }
 
       function startWeddingAudio(withChime) {
@@ -817,11 +890,11 @@
         else { userMuted = true; if (fadeInterval) clearInterval(fadeInterval); song.pause(); updateMusicUi(); }
       };
 
-      function triggerGoldFlash() {
+      function triggerSoftVeil(holdMs) {
         const f = document.getElementById('goldFlash');
         if (!f) return;
         f.classList.add('flash-on');
-        setTimeout(() => f.classList.remove('flash-on'), 280);
+        setTimeout(() => f.classList.remove('flash-on'), holdMs || 520);
       }
 
       function fitStage() {
@@ -839,8 +912,8 @@
       const guest = (gp.get('guest') || gp.get('to') || '').trim();
       if (guest) { const el = document.getElementById('guestNameDisplay'); if (el) el.textContent = guest; }
 
-      // 60 FPS Canvas Atmosphere: Angkor Sunbeams + Top-to-Bottom Shooting Glitter & Rose Petals + Butterflies
-      function createAtmosphere(canvasId, withButterflies) {
+      // 60 FPS Canvas Atmosphere (auto-pauses when page is hidden so iOS transitions stay silky 60fps)
+      function createAtmosphere(canvasId, pageNum, withButterflies) {
         const cvs = document.getElementById(canvasId);
         if (!cvs) return;
         const ctx = cvs.getContext('2d');
@@ -853,7 +926,10 @@
 
         let t = 0;
         function draw() {
-          t += 0.016;
+          requestAnimationFrame(draw);
+          if (currentPage !== pageNum && !isTransitioning) return;
+          const sp = isTransitioning ? warpSpeed : 1.0;
+          t += 0.016 * sp;
           ctx.clearRect(0, 0, W, H);
 
           // Golden sunbeams from top sky
@@ -868,7 +944,7 @@
 
           // Top-to-bottom shooting golden streaks
           for (const s of streaks) {
-            s.y += s.vy;
+            s.y += s.vy * sp;
             if (s.y - s.len > H) { s.y = -20; s.x = 45 + Math.random()*300; }
             const g = ctx.createLinearGradient(s.x, s.y-s.len, s.x, s.y);
             g.addColorStop(0, 'rgba(255,245,190,0)');
@@ -880,7 +956,7 @@
 
           // Twinkling stardust raining top-to-bottom
           for (const g of glitters) {
-            g.y += g.vy; g.x += Math.sin(t*1.4+g.ph)*0.22;
+            g.y += g.vy * sp; g.x += Math.sin(t*1.4+g.ph)*0.22;
             if (g.y > H+10) { g.y = -10; g.x = 35 + Math.random()*320; }
             const tw = 0.4 + 0.6*(0.5 + 0.5*Math.sin(t*4.5+g.ph));
             const rad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r*2.2);
@@ -892,7 +968,7 @@
 
           // Tumbling pink rose & gold petals falling top-to-bottom
           for (const p of petals) {
-            p.y += p.vy; p.x += Math.sin(t*1.6+p.ph)*p.sway; p.rot += p.vrot;
+            p.y += p.vy * sp; p.x += Math.sin(t*1.6+p.ph)*p.sway; p.rot += p.vrot * sp;
             if (p.y > H+16) { p.y = -16; p.x = 30 + Math.random()*330; }
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
             ctx.scale(1, 0.55 + 0.4*Math.sin(t*3+p.ph));
@@ -916,7 +992,6 @@
             ctx.beginPath(); ctx.ellipse(4*fl,4,5*fl,3.8,-0.4,0,Math.PI*2); ctx.fill(); ctx.stroke();
             ctx.restore();
           }
-          requestAnimationFrame(draw);
         }
         draw();
       }
@@ -949,15 +1024,71 @@
         el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
       }
 
+      // Silky Camera Roll-In on Play Click (Page 1 -> Page 2)
       window.openInvitation = () => {
-        userMuted = false; startWeddingAudio(true); triggerGoldFlash();
-        setTimeout(() => window.switchPhonePage(2, true), 200);
+        userMuted = false;
+        startWeddingAudio(true); // MUST stay synchronous inside tap for iOS Safari audio unlock
+        if (isTransitioning || currentPage !== 1) return;
+        isTransitioning = true;
+        warpSpeed = 2.4;
+        const p1 = document.getElementById('phone-page-1');
+        if (p1) p1.classList.add('p1-dolly-in');
+        setTimeout(() => triggerSoftVeil(520), 720);
+        setTimeout(() => {
+          window.switchPhonePage(2, true);
+          setTimeout(() => {
+            if (p1) p1.classList.remove('p1-dolly-in');
+            isTransitioning = false;
+            warpSpeed = 1.0;
+          }, 420);
+        }, 1120);
       };
+
+      // Silky Camera Push-Through on Envelope Tap / Auto-Advance (Page 2 -> Page 3)
+      window.enterCardCinematic = () => {
+        if (isTransitioning || currentPage !== 2) return;
+        if (envAutoTimer) { clearTimeout(envAutoTimer); envAutoTimer = null; }
+        isTransitioning = true;
+        warpSpeed = 2.2;
+        const p2 = document.getElementById('phone-page-2');
+        if (p2) p2.classList.add('p2-dolly-in');
+        setTimeout(() => triggerSoftVeil(480), 580);
+        setTimeout(() => {
+          window.switchPhonePage(3, true);
+          setTimeout(() => {
+            if (p2) p2.classList.remove('p2-dolly-in');
+            isTransitioning = false;
+            warpSpeed = 1.0;
+          }, 420);
+        }, 980);
+      };
+
+      function updateGalleryDepth() {
+        const sc = document.getElementById('phoneScrollerP3');
+        if (!sc) return;
+        const r = sc.getBoundingClientRect();
+        const mid = r.top + r.height * 0.5;
+        sc.querySelectorAll('.gallery-depth').forEach(card => {
+          const cr = card.getBoundingClientRect();
+          const dist = Math.min(1, Math.abs((cr.top + cr.height * 0.5) - mid) / (r.height * 0.65));
+          const scale = (1.02 - dist * 0.05).toFixed(3);
+          card.style.transform = 'scale(' + scale + ')';
+        });
+      }
+      const p3Sc = document.getElementById('phoneScrollerP3');
+      if (p3Sc) p3Sc.addEventListener('scroll', () => requestAnimationFrame(updateGalleryDepth), { passive: true });
 
       window.switchPhonePage = (n, ensureAudio) => {
         if (envAutoTimer) { clearTimeout(envAutoTimer); envAutoTimer = null; }
         if (ensureAudio) startWeddingAudio(false);
         currentPage = n;
+        const p1 = document.getElementById('phone-page-1');
+        const p2 = document.getElementById('phone-page-2');
+        const p3 = document.getElementById('phone-page-3');
+        if (n === 1 && p1) p1.classList.remove('p1-dolly-in');
+        if (n === 2 && p2) p2.classList.remove('p2-dolly-in');
+        if (p3) p3.classList.remove('p3-arrived');
+
         [1,2,3].forEach(i => {
           const sec = document.getElementById('phone-page-' + i);
           const btn = document.getElementById('navBtn' + i);
@@ -969,17 +1100,19 @@
         }
         if (n === 2) {
           resetAnim('envelopePhoto', 'envelope-photo-anim');
+          resetAnim('envArchFrame', 'envelope-arch-anim');
           resetAnim('envMist', 'env-mist-anim');
           resetAnim('envTopCrest', 'env-crest-anim');
           resetAnim('envBottomText', 'env-text-anim');
           resetAnim('envProgressBar', 'env-progress-anim');
           envAutoTimer = setTimeout(() => {
-            if (currentPage === 2) { triggerGoldFlash(); setTimeout(() => window.switchPhonePage(3, true), 220); }
-          }, 6400);
+            if (currentPage === 2) window.enterCardCinematic();
+          }, 7000);
         }
         if (n === 3) {
           const sc = document.getElementById('phoneScrollerP3');
           if (sc) sc.scrollTop = 0;
+          requestAnimationFrame(() => { if (p3) p3.classList.add('p3-arrived'); updateGalleryDepth(); });
           armReveal(); updateCountdown();
         }
       };
@@ -1012,8 +1145,8 @@
       };
 
       fitStage();
-      createAtmosphere('canvasP1', false);
-      createAtmosphere('canvasP2', true);
+      createAtmosphere('canvasP1', 1, false);
+      createAtmosphere('canvasP2', 2, true);
       renderW();
       updateCountdown();
       updateMusicUi();
