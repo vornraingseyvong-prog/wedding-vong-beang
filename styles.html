@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation Styles — Vong Vorn Raingsey &amp; Beang Sivcheng</title>
+  <script src="./assets/tailwind.js"></script>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <style>
+    body { background: radial-gradient(circle at 50% 10%, #1c1933 0%, #090b14 60%, #04050a 100%); color:#f8fafc; font-family:'Khmer OS Siemreap',sans-serif; min-height:100vh; }
+    .card-hover { transition:transform .25s ease, box-shadow .25s ease; }
+    .card-hover:hover { transform:translateY(-6px); }
+  </style>
+</head>
+<body class="p-6 sm:p-10">
+  <div class="max-w-5xl mx-auto space-y-8">
+    <div class="text-center space-y-2">
+      <div class="inline-block px-4 py-1 rounded-full text-xs bg-amber-400/15 border border-amber-300/40 text-amber-200 tracking-widest uppercase">4 Exclusive Editions</div>
+      <h1 class="font-kh-royal text-2xl sm:text-3xl text-amber-200">សិរីមង្គលអាពាហ៍ពិពាហ៍ — វង្ស វ៉នរង្សី &amp; ប៊ាង ស៊ីវចេង</h1>
+      <p class="text-sm text-slate-300">ជ្រើសរើសម៉ូដសំបុត្រដែលអ្នកពេញចិត្ត (គាំទ្រភ្លេងការពេញ 3 នាទី ពីទំព័រ 1 ដល់ 3 &amp; ឈ្មោះភ្ញៀវ <code>?guest=</code>)</p>
+      <div class="pt-2 flex flex-wrap justify-center gap-2 items-center">
+        <input id="guestInput" type="text" placeholder="វាយឈ្មោះភ្ញៀវ (ឧ. លោក សុខ សាន្ត)..." class="px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700 text-sm text-white w-64">
+        <button type="button" onclick="applyGuestToLinks()" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">ដាក់ឈ្មោះភ្ញៀវលើ Link</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <a data-base="./index.html" href="./index.html" class="style-link card-hover block rounded-3xl overflow-hidden bg-slate-900/80 border border-amber-400/40 shadow-xl">
+        <div class="relative aspect-[9/14] overflow-hidden">
+          <img src="./photos/06_angkor_towers.jpg" class="w-full h-full object-cover" alt="">
+          <img src="./assets/nb/cover_frame.png" class="absolute inset-0 w-full h-full object-cover" alt="">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950">NANO BANANA EDITION</span>
+        </div>
+        <div class="p-4 space-y-1">
+          <div class="font-kh-royal text-sm text-amber-300">Banana Angkor (100% New)</div>
+          <div class="text-xs text-slate-400">ស៊ុមដើមចេក មាស-ប្រាក់ ថ្មី 100% ដោយ Nano Banana + ចលនាផ្កា និងមេអំបៅ</div>
+        </div>
+      </a>
+
+      <a data-base="./style-neon-cyberpunk.html" href="./style-neon-cyberpunk.html" class="style-link card-hover block rounded-3xl overflow-hidden bg-[#070a1c] border border-cyan-400/60 shadow-[0_0_28px_rgba(0,245,255,0.22)]">
+        <div class="relative aspect-[9/14] overflow-hidden">
+          <img src="./photos/06_angkor_towers.jpg" class="w-full h-full object-cover" alt="">
+          <img src="./assets/cyberpunk_cover_frame.png" class="absolute inset-0 w-full h-full object-cover" alt="">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-slate-950">EXCLUSIVE #1</span>
+        </div>
+        <div class="p-4 space-y-1">
+          <div class="font-kh-royal text-sm text-cyan-300">Neon Cyberpunk LED 3D</div>
+          <div class="text-xs text-slate-400">ស៊ុម 3D Cyberpunk LED Neon + រូបភាព Pre-Wedding ពិត 100%</div>
+        </div>
+      </a>
+
+      <a data-base="./style-royal-gold-3d.html" href="./style-royal-gold-3d.html" class="style-link card-hover block rounded-3xl overflow-hidden bg-[#061c15] border border-amber-300/60 shadow-[0_0_28px_rgba(242,193,68,0.2)]">
+        <div class="relative aspect-[9/14] overflow-hidden">
+          <img src="./photos/01_angkor_carving.jpg" class="w-full h-full object-cover" alt="">
+          <img src="./assets/royal_envelope_frame.png" class="absolute inset-0 w-full h-full object-cover" alt="">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-300 text-emerald-950">EXCLUSIVE #2</span>
+        </div>
+        <div class="p-4 space-y-1">
+          <div class="font-kh-royal text-sm text-amber-200">Royal Khmer 3D Palace</div>
+          <div class="text-xs text-slate-400">ក្លោងទ្វារវាំងមាស 24K 3D + ទ្វារបើក + រូប Pre-Wedding ពិត</div>
+        </div>
+      </a>
+
+      <a data-base="./style-crystal-aurora.html" href="./style-crystal-aurora.html" class="style-link card-hover block rounded-3xl overflow-hidden bg-[#170b2e] border border-pink-300/60 shadow-[0_0_28px_rgba(244,114,182,0.22)]">
+        <div class="relative aspect-[9/14] overflow-hidden">
+          <img src="./photos/04_studio_white_gown.jpg" class="w-full h-full object-cover" alt="">
+          <img src="./assets/aurora_cover_frame.png" class="absolute inset-0 w-full h-full object-cover" alt="">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-gradient-to-r from-pink-300 to-sky-300 text-slate-950">EXCLUSIVE #3</span>
+        </div>
+        <div class="p-4 space-y-1">
+          <div class="font-kh-royal text-sm text-pink-200">Crystal Aurora 3D Glass</div>
+          <div class="text-xs text-slate-400">ស៊ុមគ្រីស្តាល់ 3D + ស្រោមសំបុត្រកញ្ចក់បត់បើក + រូបពិត</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <script>
+    function applyGuestToLinks() {
+      const g = document.getElementById('guestInput').value.trim();
+      document.querySelectorAll('.style-link').forEach(a => {
+        const base = a.dataset.base;
+        a.href = g ? base + '?guest=' + encodeURIComponent(g) : base;
+      });
+    }
+  </script>
+</body>
+</html>

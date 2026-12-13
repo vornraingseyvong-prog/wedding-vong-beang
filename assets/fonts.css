@@ -44,6 +44,12 @@
     font-display: swap;
     font-weight: 400;
 }
+@font-face {
+    font-family: 'Khmer OS Moul Pali';
+    src: url('./fonts/Moulpali.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 700;
+}
 
 .font-6943c7e37fe05413ce39dd89 {
     font-family: 'Khmer OS Moul Pali', sans-serif !important;
@@ -74,6 +80,12 @@
     font-display: swap;
     font-weight: 400;
 }
+@font-face {
+    font-family: 'Khmer Muol Regular';
+    src: url('./fonts/Khmer%20Muol%20Regular.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 700;
+}
 
 .font-6967e4bdde2e5bfff34af01e {
     font-family: 'Khmer Muol Regular', sans-serif !important;
@@ -84,6 +96,12 @@
     font-display: swap;
     font-weight: 400;
 }
+@font-face {
+    font-family: 'Khmer OS Moul';
+    src: url('./fonts/KhmerOSmuol.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 700;
+}
 
 .font-696ef800b16c21657001719d {
     font-family: 'Khmer OS Moul', sans-serif !important;
@@ -93,6 +111,12 @@
     src: url('./fonts/NotoSerifKhmer-Bold.ttf') format('truetype');
     font-display: swap;
     font-weight: 400;
+}
+@font-face {
+    font-family: 'NotoSerifKhmer-Bold';
+    src: url('./fonts/NotoSerifKhmer-Bold.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 700;
 }
 
 .font-696f67ac78a5ea35ca6b634e {
@@ -110,9 +134,10 @@
 }
 
 
-.font-kh-royal { font-family: 'Khmer OS Moul Pali', 'Khmer OS Moul', 'Khmer Muol Regular', serif !important; }
-.font-kh-moul  { font-family: 'Khmer OS Moul', 'Khmer Muol Regular', 'Kh-Muol', serif !important; }
-.font-kh-ornate { font-family: 'Taprom', 'Khmer OS Moul Pali', serif !important; }
-.font-kh-serif { font-family: 'NotoSerifKhmer-Bold', 'Khmer OS Siemreap', serif !important; }
+.font-kh-royal { font-family: 'Khmer OS Moul Pali', 'Khmer Muol Regular', 'Khmer OS Moul', serif !important; letter-spacing: 0 !important; }
+.font-kh-moul  { font-family: 'Khmer Muol Regular', 'Khmer OS Moul', 'Kh-Muol', serif !important; letter-spacing: 0 !important; }
+.font-kh-ornate { font-family: 'Taprom', 'Khmer OS Moul Pali', serif !important; letter-spacing: 0 !important; }
+.font-kh-serif { font-family: 'NotoSerifKhmer-Bold', 'Khmer OS Siemreap', serif !important; letter-spacing: 0 !important; }
+.font-kh-name  { font-family: 'NotoSerifKhmer-Bold', 'Khmer OS Siemreap', serif !important; letter-spacing: 0 !important; font-feature-settings: "kern" 1, "liga" 1; }
 .font-en-script { font-family: 'GreatVibes-Regular', cursive !important; }
-.font-en-serif  { font-family: 'PlayfairDisplay-Bold', Georgia, serif !important; }
+.font-en-serif  { font-family: Georgia, 'Times New Roman', serif !important; }

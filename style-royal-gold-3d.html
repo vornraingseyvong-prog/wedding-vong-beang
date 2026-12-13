@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="km" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ROYAL KHMER 3D PALACE — វង្ស វ៉នរង្សី &amp; ប៊ាង ស៊ីវចេង</title>
+  <meta property="og:title" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ — វង្ស វ៉នរង្សី &amp; ប៊ាង ស៊ីវចេង">
+  <meta property="og:description" content="ថ្ងៃអាទិត្យ ទី០៣ ខែមករា ឆ្នាំ២០២៧ — 24K Gold & Emerald 3D Temple Doors Wedding Invitation">
+  <meta property="og:image" content="./photos/link_preview_angkor.jpg">
+  <script src="./assets/tailwind.js"></script>
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; font-family:'Khmer OS Siemreap','Kh-Battambang',sans-serif; }
+    .stage-backdrop { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background: radial-gradient(circle at 50% 25%, #0e3b2c 0%, #051610 65%, #020a07 100%); }
+    .phone-viewport {
+      position:relative; width:100%; height:100%; max-width:430px; max-height:932px; overflow:hidden;
+      background:#061c15; color:#fff7de; box-shadow: 0 28px 80px rgba(0,0,0,0.8), 0 0 0 1.5px rgba(242,193,68,0.55);
+    }
+    @media (min-width:520px) {
+      .phone-viewport { height:min(94vh, 844px); width:calc(min(94vh, 844px) * 9 / 16); max-width:430px; border-radius:34px; }
+    }
+    .page-layer { position:absolute; inset:0; width:100%; height:100%; transition:opacity 0.7s cubic-bezier(.22,1,.36,1), visibility 0.7s ease; }
+    .page-layer.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .scrollbar-none::-webkit-scrollbar { display:none; }
+    .scrollbar-none { -ms-overflow-style:none; scrollbar-width:none; }
+
+    .top-controls {
+      position:absolute; top:12px; right:12px; z-index:60; display:flex; align-items:center; gap:5px;
+      padding:4px 7px; border-radius:999px; backdrop-filter:blur(10px); background:rgba(5,26,19,0.78); border:1px solid rgba(242,193,68,0.55);
+    }
+    .top-ctrl-btn {
+      width:26px; height:26px; border-radius:50%; border:none; display:flex; align-items:center; justify-content:center;
+      font-size:11px; font-weight:700; cursor:pointer; transition:transform .15s;
+      background:rgba(242,193,68,0.16); color:#ffe9a8;
+    }
+    .top-ctrl-btn:hover { transform:scale(1.1); }
+    .top-ctrl-btn.active { background:linear-gradient(135deg,#fff0a8,#d18f0a); color:#1a1000; box-shadow:0 0 12px rgba(242,193,68,0.75); }
+    .top-ctrl-btn.music-playing { background:linear-gradient(135deg,#fff0a8,#d18f0a); color:#1a1000; box-shadow:0 0 12px rgba(242,193,68,0.75); animation:spinDisc 4.2s linear infinite; }
+
+    @keyframes spinDisc { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @keyframes progressSweep { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+    .monogram-float { animation:floatY 3.8s ease-in-out infinite; }
+    .progress-run { animation:progressSweep 5.8s linear forwards; transform-origin:left center; }
+
+    .bottom-bar {
+      position:absolute; bottom:12px; left:50%; transform:translateX(-50%); z-index:40;
+      display:flex; gap:8px; padding:7px 14px; border-radius:999px; backdrop-filter:blur(14px);
+      background:rgba(6,28,21,0.88); border:1px solid rgba(242,193,68,0.55); box-shadow:0 8px 30px rgba(0,0,0,0.6);
+    }
+    .bottom-bar button {
+      width:38px; height:38px; border-radius:50%; border:none; padding:6px; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:transform .15s; background:rgba(242,193,68,0.16); color:#ffe9a8;
+    }
+    .bottom-bar button img { width:100%; height:100%; object-fit:contain; display:block; }
+    .bottom-bar button:hover { transform:scale(1.12); }
+
+    #lightbox { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.92); display:none; align-items:center; justify-content:center; padding:20px; }
+    #lightbox.open { display:flex; }
+    #lightbox img { max-width:100%; max-height:90vh; border-radius:14px; }
+
+    
+    .accent-text { background:linear-gradient(135deg,#fff8cc,#f5c94c,#c9860d,#ffec9e); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.55)); }
+    .badge-pill { background:rgba(242,193,68,0.14); border:1px solid rgba(242,193,68,0.55); color:#ffe699; }
+    .title-glow { filter:drop-shadow(0 4px 14px rgba(242,193,68,0.45)); }
+    .theme-card { background:linear-gradient(160deg,rgba(12,48,36,0.86),rgba(6,26,19,0.92)); border:1px solid rgba(242,193,68,0.42); box-shadow:0 12px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,240,180,0.22); }
+    .divider-accent { border-color:rgba(242,193,68,0.55); }
+    .cd-box { background:rgba(242,193,68,0.1); border:1px solid rgba(242,193,68,0.42); }
+    .portrait-ring { border:2.5px solid #f2c144; box-shadow:0 0 18px rgba(242,193,68,0.55); }
+    .icon-badge { background:rgba(242,193,68,0.14); border:1px solid rgba(242,193,68,0.4); }
+    .cta-btn { background:linear-gradient(135deg,#ffe58f,#d48e0b); color:#1f1200; font-weight:700; box-shadow:0 6px 20px rgba(212,142,11,0.45); border:1px solid #fff2b8; }
+    .theme-photo-frame { border:2px solid rgba(242,193,68,0.55); box-shadow:0 16px 36px rgba(0,0,0,0.6); background:#08241b; will-change:transform,opacity; }
+    .photo-caption { background:linear-gradient(90deg,rgba(242,193,68,0.22),rgba(6,28,21,0.9)); color:#ffe9a8; }
+    .theme-input { background:rgba(4,18,13,0.9); border:1px solid rgba(242,193,68,0.45); color:#fff7de; }
+    .wish-item { background:rgba(242,193,68,0.08); border:1px solid rgba(242,193,68,0.3); }
+    .wish-badge { background:rgba(242,193,68,0.25); color:#ffe9a8; }
+
+    /* 3D Royal Khmer Temple Doors on Page 1 */
+    .palace-stage { position:relative; width:100%; height:100%; perspective:1200px; overflow:hidden; }
+    .palace-door {
+      position:absolute; top:0; bottom:0; width:50%; z-index:22;
+      background:linear-gradient(180deg,#092b20 0%,#061c15 50%,#0b3024 100%);
+      transition:transform 1.05s cubic-bezier(.22,1,.36,1), opacity 0.9s ease;
+    }
+    .palace-door.left { left:0; border-right:2px solid #e6b23c; transform-origin:left center; box-shadow:inset -16px 0 36px rgba(0,0,0,0.65); }
+    .palace-door.right { right:0; border-left:2px solid #e6b23c; transform-origin:right center; box-shadow:inset 16px 0 36px rgba(0,0,0,0.65); }
+    .palace-panel {
+      position:absolute; inset:22px 14px; border:2px solid rgba(242,193,68,0.55); border-radius:16px;
+      background:repeating-linear-gradient(45deg, rgba(242,193,68,0.05) 0 8px, transparent 8px 16px);
+      box-shadow:inset 0 0 24px rgba(242,193,68,0.15);
+    }
+    .opening-3d .palace-door.left { transform:rotateY(-108deg); opacity:0.2; }
+    .opening-3d .palace-door.right { transform:rotateY(108deg); opacity:0.2; }
+    .opening-3d .palace-center-ui { transform:scale(1.25); opacity:0; transition:all .65s ease; }
+
+    /* Spinning Golden Halo Ring on Page 2 */
+    @keyframes orbitSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .royal-halo {
+      position:absolute; inset:-14px; border-radius:50%;
+      border:1.5px dashed rgba(242,193,68,0.75);
+      animation:orbitSpin 18s linear infinite;
+    }
+    .qr-scan-line { display:none; }
+  
+  </style>
+</head>
+<body>
+  <audio id="weddingSong" src="./assets/audio/khmer_wedding_song.mp3" loop preload="auto"></audio>
+  <audio id="openChime" src="./assets/audio/open_chime.mp3" preload="auto"></audio>
+
+  <div class="stage-backdrop">
+    <div class="phone-viewport" id="phoneViewport">
+      <!-- Live 3D Animated Canvas Layer -->
+      <canvas id="fxCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[15]"></canvas>
+
+      <!-- Top Controls -->
+      <div class="top-controls">
+        <a href="./styles.html" class="top-ctrl-btn" title="All Styles" style="text-decoration:none;">✦</a>
+        <button type="button" class="top-ctrl-btn active" id="navBtn1" onclick="switchPage(1,false)">1</button>
+        <button type="button" class="top-ctrl-btn" id="navBtn2" onclick="switchPage(2,true)">2</button>
+        <button type="button" class="top-ctrl-btn" id="navBtn3" onclick="switchPage(3,true)">3</button>
+        <button type="button" class="top-ctrl-btn" onclick="replayPage()">⟲</button>
+        <button type="button" class="top-ctrl-btn" id="musicBtn" onclick="toggleMusic()">♪</button>
+      </div>
+
+      <!-- PAGE 1: 3D COVER -->
+      <section id="page-1" class="page-layer z-20">
+    <div class="palace-stage">
+      <!-- Behind the 3D doors: Vong & Beang revealed as doors swing open! -->
+      <img src="./photos/01_angkor_carving.jpg" alt="Vong &amp; Beang" class="absolute inset-0 w-full h-full object-cover" style="object-position:67% 35%;">
+
+      <!-- Left & Right 3D Carved Emerald & Gold Temple Doors -->
+      <div class="palace-door left"><div class="palace-panel"></div></div>
+      <div class="palace-door right"><div class="palace-panel"></div></div>
+
+      <!-- Center Royal Seal & Guest Invitation Overlay -->
+      <div id="coverTiltCard" class="palace-center-ui relative z-30 w-full h-full flex flex-col items-center justify-between py-14 px-6 text-center">
+        <div class="space-y-1.5">
+          <div class="inline-block px-3 py-1 rounded-full text-[10px] tracking-[0.22em] badge-pill">ROYAL ANGKOR • 3D</div>
+          <div class="font-kh-royal text-xl leading-snug accent-text title-glow">សិរីមង្គល<br>អាពាហ៍ពិពាហ៍</div>
+        </div>
+
+        <!-- Tap-to-Unlock 3D Golden វ ប Door Seal -->
+        <div class="flex flex-col items-center space-y-3 cursor-pointer" onclick="openInvitation()">
+          <div class="relative w-[158px] h-[158px] monogram-float">
+            <div class="royal-halo"></div>
+            <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_roy_p1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff7c4"/><stop offset="50%" stop-color="#f2c144"/><stop offset="100%" stop-color="#b87600"/>
+      </linearGradient>
+    </defs>
+    <circle cx="120" cy="120" r="84" fill="rgba(6,31,24,0.92)"/>
+    <g transform="rotate(0 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(22.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(45 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(67.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(90 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(112.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(135 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(157.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(180 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(202.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(225 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(247.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(270 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(292.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(315 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(337.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p1)" stroke="#061f18" stroke-width="1.2"/></g>
+    <circle cx="120" cy="120" r="84" fill="none" stroke="url(#g_roy_p1)" stroke-width="4.2"/>
+    <circle cx="120" cy="120" r="75" fill="none" stroke="url(#g_roy_p1)" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">រ</text>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_p1)">រ</text>
+    <path d="M84 122 Q102 115 120 122 Q138 129 156 122" fill="none" stroke="url(#g_roy_p1)" stroke-width="2" stroke-linecap="round"/>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">ច</text>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_p1)">ច</text>
+  </svg>
+          </div>
+          <div class="font-kh-name text-base text-amber-100 drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">វង្ស វ៉នរង្សី &amp; ប៊ាង ស៊ីវចេង</div>
+          <div class="font-en-script text-2xl text-amber-200 leading-none">Sunday · 03 January 2027</div>
+        </div>
+
+        <div class="w-full flex flex-col items-center space-y-2.5">
+          <div class="text-xs font-kh-royal text-amber-200">សូមគោរពអញ្ជើញ</div>
+          <div class="theme-card w-[262px] py-2.5 px-4 rounded-full cursor-pointer" onclick="openInvitation()">
+            <span id="guestNameDisplay" class="font-kh-royal text-sm accent-text">ភ្ញៀវកិត្តិយស</span>
+          </div>
+          <button type="button" class="cta-btn px-7 py-2.5 rounded-full font-kh-royal text-xs cursor-pointer" onclick="openInvitation()">
+            ✦ បើកទ្វារមង្គល &amp; បើកភ្លេងការ ✦
+          </button>
+        </div>
+      </div>
+    </div></section>
+
+      <!-- PAGE 2: 3D ENVELOPE / GATE REVEAL -->
+      <section id="page-2" class="page-layer is-hidden z-20" onclick="switchPage(3,true)">
+    <div id="env3dStage" class="relative w-full h-full overflow-hidden cursor-pointer">
+      <img src="./photos/01_angkor_carving.jpg" alt="Vong &amp; Beang" class="absolute inset-0 w-full h-full object-cover" style="object-position:67% 35%;">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#061c15]/45 via-transparent to-[#061c15]/82"></div>
+      <img src="./assets/royal_envelope_frame.png" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-10 select-none">
+      <div class="relative z-20 h-full flex flex-col items-center justify-between pt-28 pb-12 px-6 text-center">
+        <div class="relative w-[114px] h-[114px] monogram-float">
+          <div class="royal-halo"></div>
+          <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_roy_p2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff7c4"/><stop offset="50%" stop-color="#f2c144"/><stop offset="100%" stop-color="#b87600"/>
+      </linearGradient>
+    </defs>
+    <circle cx="120" cy="120" r="84" fill="rgba(6,31,24,0.85)"/>
+    <g transform="rotate(0 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(22.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(45 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(67.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(90 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(112.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(135 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(157.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(180 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(202.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(225 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(247.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(270 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(292.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(315 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(337.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_p2)" stroke="#061f18" stroke-width="1.2"/></g>
+    <circle cx="120" cy="120" r="84" fill="none" stroke="url(#g_roy_p2)" stroke-width="4.2"/>
+    <circle cx="120" cy="120" r="75" fill="none" stroke="url(#g_roy_p2)" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">រ</text>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_p2)">រ</text>
+    <path d="M84 122 Q102 115 120 122 Q138 129 156 122" fill="none" stroke="url(#g_roy_p2)" stroke-width="2" stroke-linecap="round"/>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">ច</text>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_p2)">ច</text>
+  </svg>
+        </div>
+        <div class="space-y-1.5 w-full flex flex-col items-center">
+          <div class="font-kh-royal text-lg text-amber-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">សូមរក្សាទុកកាលបរិច្ឆេទ</div>
+          <div class="font-kh-name text-[14.5px] text-amber-100 px-4 py-1 rounded-full bg-black/50 border border-amber-300/45">ថ្ងៃអាទិត្យ | ០៣ មករា | ២០២៧</div>
+          <div class="font-en-script text-2xl text-amber-200">Vong Vorn Raingsey &amp; Beang Sivcheng</div>
+          <div class="w-40 h-1 rounded-full bg-white/20 overflow-hidden mt-2"><div id="envProgress" class="h-full w-full bg-gradient-to-r from-amber-200 to-amber-500"></div></div>
+        </div>
+      </div>
+    </div></section>
+
+      <!-- PAGE 3: 3D SCROLL-REACTIVE CARD -->
+      <section id="page-3" class="page-layer is-hidden z-20">
+        
+        <div id="cardScroller" class="relative w-full h-full overflow-y-auto overflow-x-hidden scrollbar-none ">
+          
+    <div class="space-y-9 pb-28 pt-12 px-5 text-center">
+      <!-- Header -->
+      <div class="space-y-3">
+        <div class="inline-block px-3 py-1 rounded-full text-[10px] tracking-[0.2em] uppercase badge-pill">ROYAL ANGKOR • 24K GOLD</div>
+        <div class="font-kh-royal text-2xl leading-snug accent-text title-glow">សិរីមង្គល<br>អាពាហ៍ពិពាហ៍</div>
+      </div>
+
+      <!-- Parents -->
+      <div class="theme-card rounded-2xl p-4">
+        <div class="grid grid-cols-2 gap-3 items-end text-left">
+          <div class="space-y-1.5">
+            <div class="text-[10px] opacity-65">ខាងប្រុស</div>
+            <div class="text-[12.5px]"><span class="opacity-75">លោក</span> <span class="font-kh-name accent-text">វង្ស ណារី</span></div>
+            <div class="text-[12.5px]"><span class="opacity-75">លោកស្រី</span> <span class="font-kh-name accent-text">លី ហេង</span></div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="text-[10px] opacity-65">ខាងស្រី</div>
+            <div class="text-[12.5px] opacity-0 select-none">&nbsp;</div>
+            <div class="text-[12.5px]"><span class="opacity-75">លោកស្រី</span> <span class="font-kh-name accent-text">គ្រុយ គឹមហ៊ន់</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Invitation Message -->
+      <div class="space-y-2.5">
+        <h2 class="font-kh-royal text-lg accent-text">មានកិត្តិយសសូមគោរពអញ្ជើញ</h2>
+        <p class="text-[13px] leading-relaxed opacity-90">
+          ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោកឧកញ៉ា លោក លោកស្រី លោកអ៊ំ លោកពូ អ្នកមីង មិត្តភក្តិ បងប្អូន ព្រមទាំងប្រិយមិត្តជិតឆ្ងាយទាំងអស់ មេត្តាអញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យ សិរីសួស្តី ជ័យមង្គល ក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស-កូនស្រី របស់យើងខ្ញុំ។
+        </p>
+      </div>
+
+      <!-- 3D Monogram Crest + Couple Portraits -->
+      <div class="space-y-4">
+        <div class="w-[126px] h-[126px] mx-auto monogram-float">
+          <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_roy_c" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff7c4"/><stop offset="50%" stop-color="#f2c144"/><stop offset="100%" stop-color="#b87600"/>
+      </linearGradient>
+    </defs>
+    <circle cx="120" cy="120" r="84" fill="rgba(6,31,24,0.88)"/>
+    <g transform="rotate(0 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(22.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(45 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(67.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(90 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(112.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(135 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(157.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(180 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(202.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(225 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(247.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(270 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(292.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(315 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g><g transform="rotate(337.5 120 120)"><path d="M120 14 C126 20 130 27 127 35 C124 31 122 30 120 32 C118 30 116 31 113 35 C110 27 114 20 120 14 Z" fill="url(#g_roy_c)" stroke="#061f18" stroke-width="1.2"/></g>
+    <circle cx="120" cy="120" r="84" fill="none" stroke="url(#g_roy_c)" stroke-width="4.2"/>
+    <circle cx="120" cy="120" r="75" fill="none" stroke="url(#g_roy_c)" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">រ</text>
+    <text x="114" y="106" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_c)">រ</text>
+    <path d="M84 122 Q102 115 120 122 Q138 129 156 122" fill="none" stroke="url(#g_roy_c)" stroke-width="2" stroke-linecap="round"/>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="#061f18" stroke="#061f18" stroke-width="5" stroke-linejoin="round">ច</text>
+    <text x="126" y="177" text-anchor="middle" font-family="'Khmer Muol Regular','Khmer OS Moul',serif" font-size="50" font-weight="400" fill="url(#g_roy_c)">ច</text>
+  </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-start">
+          <div class="theme-card rounded-2xl p-3 flex flex-col items-center">
+            <img src="./photos/portrait_groom.jpg" alt="វង្ស វ៉នរង្សី" class="w-16 h-16 rounded-full object-cover portrait-ring mb-2 cursor-pointer" onclick="openLightbox('./photos/portrait_groom.jpg')">
+            <div class="text-[11px] opacity-75">កូនប្រុសនាម</div>
+            <div class="font-kh-name text-[14.5px] leading-[1.7] accent-text mt-1 whitespace-nowrap">វង្ស វ៉នរង្សី</div>
+            <div class="font-en-serif italic text-[11px] leading-snug opacity-90 mt-1 whitespace-nowrap">Vong Vorn Raingsey</div>
+          </div>
+          <div class="theme-card rounded-2xl p-3 flex flex-col items-center">
+            <img src="./photos/portrait_bride.jpg" alt="ប៊ាង ស៊ីវចេង" class="w-16 h-16 rounded-full object-cover portrait-ring mb-2 cursor-pointer" onclick="openLightbox('./photos/portrait_bride.jpg')">
+            <div class="text-[11px] opacity-75">កូនស្រីនាម</div>
+            <div class="font-kh-name text-[14.5px] leading-[1.7] accent-text mt-1 whitespace-nowrap">ប៊ាង ស៊ីវចេង</div>
+            <div class="font-en-serif italic text-[11px] leading-snug opacity-90 mt-1 whitespace-nowrap">Beang Sivcheng</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Date + Countdown (#sec-calendar) -->
+      <div id="sec-calendar" class="theme-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-center gap-3 font-kh-name">
+          <div class="min-w-[84px]"><div class="text-[14.5px] accent-text">ថ្ងៃអាទិត្យ</div><div class="text-[11px] opacity-80 mt-0.5">០៥:០០ ល្ងាច</div></div>
+          <div class="px-4 border-x divider-accent"><div class="text-4xl font-bold accent-text leading-none">០៣</div></div>
+          <div class="min-w-[84px]"><div class="text-[14.5px] accent-text">ខែមករា</div><div class="text-[11px] opacity-80 mt-0.5">២០២៧</div></div>
+        </div>
+        <p class="text-[12px] leading-relaxed opacity-85">
+          ត្រូវនឹងថ្ងៃអាទិត្យ ១០ រោច ខែមិគសិរ ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០
+        </p>
+        <div class="grid grid-cols-4 gap-2 pt-1 font-kh-royal">
+          <div class="cd-box rounded-xl py-2.5"><div class="text-xl font-bold accent-text" data-cd="d">០០</div><div class="text-[10px] opacity-75">ថ្ងៃ</div></div>
+          <div class="cd-box rounded-xl py-2.5"><div class="text-xl font-bold accent-text" data-cd="h">០០</div><div class="text-[10px] opacity-75">ម៉ោង</div></div>
+          <div class="cd-box rounded-xl py-2.5"><div class="text-xl font-bold accent-text" data-cd="m">០០</div><div class="text-[10px] opacity-75">នាទី</div></div>
+          <div class="cd-box rounded-xl py-2.5"><div class="text-xl font-bold accent-text" data-cd="s">០០</div><div class="text-[10px] opacity-75">វិនាទី</div></div>
+        </div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E1%9E%96%E1%9E%B7%E1%9E%92%E1%9E%B8%E1%9E%9A%E1%9F%80%E1%9E%94%E1%9E%A2%E1%9E%B6%E1%9E%96%E1%9E%B6%E1%9E%A0%E1%9F%8D%E1%9E%96%E1%9E%B7%E1%9E%96%E1%9E%B6%E1%9E%A0%E1%9F%8D%20%E1%9E%9C%E1%9E%84%E1%9F%92%E1%9E%9F%20%E1%9E%9C%E1%9F%89%E1%9E%93%E1%9E%9A%E1%9E%84%E1%9F%92%E1%9E%9F%E1%9E%B8%20%26%20%E1%9E%94%E1%9F%8A%E1%9E%B6%E1%9E%84%20%E1%9E%9F%E1%9F%8A%E1%9E%B8%E1%9E%9C%E1%9E%85%E1%9F%81%E1%9E%84&dates=20270103T000000Z/20270103T150000Z&details=%E1%9E%96%E1%9E%B7%E1%9E%92%E1%9E%B8%E1%9E%96%E1%9E%B7%E1%9E%9F%E1%9E%B6%E1%9E%97%E1%9F%84%E1%9E%87%E1%9E%93%E1%9E%B6%E1%9E%A0%E1%9E%B6%E1%9E%9A%20%E1%9E%9C%E1%9F%81%E1%9E%9B%E1%9E%B6%E1%9E%98%E1%9F%89%E1%9F%84%E1%9E%84%20%E1%9F%A0%E1%9F%A5%3A%E1%9F%A0%E1%9F%A0%20%E1%9E%9B%E1%9F%92%E1%9E%84%E1%9E%B6%E1%9E%85%20%E2%80%94%20%E1%9E%82%E1%9F%81%E1%9E%A0%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%93%E1%9E%81%E1%9E%B6%E1%9E%84%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9E%B8%20%E1%9E%97%E1%9E%BC%E1%9E%98%E1%9E%B7%E1%9E%8A%E1%9E%B8%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%A0%E1%9E%98%20%E1%9E%83%E1%9E%BB%E1%9F%86%E1%9E%9F%E1%9E%BC%E1%9E%97%E1%9E%B6%E1%9E%9F%20%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9E%BB%E1%9E%80%E1%9E%9F%E1%9F%92%E1%9E%91%E1%9E%B9%E1%9E%84%E1%9E%8F%E1%9F%92%E1%9E%9A%E1%9E%84%E1%9F%8B%20%E1%9E%81%E1%9F%81%E1%9E%8F%E1%9F%92%E1%9E%8F%E1%9E%80%E1%9F%86%E1%9E%96%E1%9E%84%E1%9F%8B%E1%9E%85%E1%9E%B6%E1%9E%98&location=%E1%9E%82%E1%9F%81%E1%9E%A0%E1%9E%8A%E1%9F%92%E1%9E%8B%E1%9E%B6%E1%9E%93%E1%9E%81%E1%9E%B6%E1%9E%84%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9E%B8%20%E1%9E%97%E1%9E%BC%E1%9E%98%E1%9E%B7%E1%9E%8A%E1%9E%B8%E1%9E%80%E1%9F%92%E1%9E%9A%E1%9E%A0%E1%9E%98%20%E1%9E%83%E1%9E%BB%E1%9F%86%E1%9E%9F%E1%9E%BC%E1%9E%97%E1%9E%B6%E1%9E%9F%20%E1%9E%9F%E1%9F%92%E1%9E%9A%E1%9E%BB%E1%9E%80%E1%9E%9F%E1%9F%92%E1%9E%91%E1%9E%B9%E1%9E%84%E1%9E%8F%E1%9F%92%E1%9E%9A%E1%9E%84%E1%9F%8B%20%E1%9E%81%E1%9F%81%E1%9E%8F%E1%9F%92%E1%9E%8F%E1%9E%80%E1%9F%86%E1%9E%96%E1%9E%84%E1%9F%8B%E1%9E%85%E1%9E%B6%E1%9E%98" target="_blank" rel="noopener" class="cta-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-kh-royal text-xs">
+          <img src="./assets/nb/nav_calendar.png" class="w-4 h-4 object-contain" alt=""> កត់ត្រាថ្ងៃកម្មវិធី (Google Calendar)
+        </a>
+      </div>
+
+      <!-- Location (#sec-location) -->
+      <div id="sec-location" class="theme-card rounded-3xl p-5 space-y-3">
+        <img src="./assets/nb/nav_location.png" class="w-10 h-10 mx-auto object-contain" alt="">
+        <h3 class="font-kh-royal text-lg accent-text">ទីតាំងកម្មវិធី</h3>
+        <p class="text-[13px] leading-relaxed">គេហដ្ឋានខាងស្រី ភូមិដីក្រហម ឃុំសូភាស ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម</p>
+        <p class="text-[11px] opacity-70">Bride's residence, Dey Krahorm Village, Sophias Commune, Stung Trang District, Kampong Cham Province</p>
+        <a href="https://goo.gl/maps/VutmWyNqpxQc7js59" target="_blank" rel="noopener" class="cta-btn inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full font-kh-royal text-xs">
+          <img src="./assets/nb/nav_location.png" class="w-4 h-4 object-contain" alt=""> បើក Google Maps
+        </a>
+        <div class="flex justify-center gap-4 pt-1 text-xs opacity-90">
+          <a href="tel:093937400" class="inline-flex items-center gap-1 underline"><img src="./assets/nb/nav_phone.png" class="w-4 h-4 object-contain" alt=""> 093 937 400</a>
+          <a href="tel:0968060784" class="inline-flex items-center gap-1 underline"><img src="./assets/nb/nav_phone.png" class="w-4 h-4 object-contain" alt=""> 096 806 0784</a>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="space-y-3">
+        <h3 class="font-kh-royal text-lg accent-text">របៀបវារៈកម្មវិធី</h3>
+        <p class="text-xs opacity-75">ថ្ងៃអាទិត្យ ទី០៣ ខែមករា ឆ្នាំ២០២៧</p>
+        <div class="space-y-2.5">
+    <div class="theme-card flex items-center gap-3 p-3 rounded-2xl text-left">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 icon-badge">
+        <img src="./assets/nb/icon_1_procession.png" class="w-8 h-8 object-contain" alt="">
+      </div>
+      <div>
+        <div class="font-kh-royal text-[13px] accent-text">០៧:០០ ព្រឹក <span class="text-[11px] opacity-75">(07:00 AM)</span></div>
+        <div class="text-[13px] font-69d7acb04e918ac0a4062817">ពិធីជួបជុំបងប្អូន និងហែជំនូន</div>
+        <div class="text-[10px] opacity-65">Family gathering & gift procession</div>
+      </div>
+    </div>
+    <div class="theme-card flex items-center gap-3 p-3 rounded-2xl text-left">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 icon-badge">
+        <img src="./assets/nb/icon_2_haircut.png" class="w-8 h-8 object-contain" alt="">
+      </div>
+      <div>
+        <div class="font-kh-royal text-[13px] accent-text">០៨:៣០ ព្រឹក <span class="text-[11px] opacity-75">(08:30 AM)</span></div>
+        <div class="text-[13px] font-69d7acb04e918ac0a4062817">ពិធីពិសាកំណត់ និងកាត់សក់បង្កក់សិរី</div>
+        <div class="text-[10px] opacity-65">Blessing & hair-cutting ceremony</div>
+      </div>
+    </div>
+    <div class="theme-card flex items-center gap-3 p-3 rounded-2xl text-left">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 icon-badge">
+        <img src="./assets/nb/icon_3_blessing.png" class="w-8 h-8 object-contain" alt="">
+      </div>
+      <div>
+        <div class="font-kh-royal text-[13px] accent-text">១០:៣០ ព្រឹក <span class="text-[11px] opacity-75">(10:30 AM)</span></div>
+        <div class="text-[13px] font-69d7acb04e918ac0a4062817">ពិធីសំពះផ្ទឹម និងចងដៃជ័យមង្គល</div>
+        <div class="text-[10px] opacity-65">Bowing & wrist-tying ceremony</div>
+      </div>
+    </div>
+    <div class="theme-card flex items-center gap-3 p-3 rounded-2xl text-left">
+      <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 icon-badge">
+        <img src="./assets/nb/icon_4_banquet.png" class="w-8 h-8 object-contain" alt="">
+      </div>
+      <div>
+        <div class="font-kh-royal text-[13px] accent-text">០៥:០០ ល្ងាច <span class="text-[11px] opacity-75">(05:00 PM)</span></div>
+        <div class="text-[13px] font-69d7acb04e918ac0a4062817">ពិធីពិសាភោជនាហារ</div>
+        <div class="text-[10px] opacity-65">Wedding reception</div>
+      </div>
+    </div></div>
+      </div>
+
+      <!-- 3D Scroll-Driven Photo Gallery (#sec-gallery) -->
+      <div id="sec-gallery" class="space-y-4">
+        <div>
+          <img src="./assets/nb/nav_gallery.png" class="w-10 h-10 mx-auto object-contain mb-1.5" alt="">
+          <h3 class="font-kh-royal text-lg accent-text">វិចិត្រសាល 3D</h3>
+          <p class="text-[11px] opacity-70">Scroll to experience 3D depth · Tap any photo to zoom</p>
+        </div>
+        <div class="space-y-4" style="perspective:1000px;">
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/06_angkor_towers.jpg')">
+      <img src="./photos/06_angkor_towers.jpg" alt="Angkor Wat Towers" class="w-full aspect-square object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Angkor Wat Towers</span>
+        <span class="opacity-70 text-[10px]">01 / 06</span>
+      </div>
+    </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/01_angkor_carving.jpg')">
+      <img src="./photos/01_angkor_carving.jpg" alt="Angkor Carving" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Angkor Carving</span>
+        <span class="opacity-70 text-[10px]">02 / 06</span>
+      </div>
+    </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/03_angkor_doorway.jpg')">
+      <img src="./photos/03_angkor_doorway.jpg" alt="Angkor Doorway" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Angkor Doorway</span>
+        <span class="opacity-70 text-[10px]">03 / 06</span>
+      </div>
+    </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/02_ta_prohm_garden.jpg')">
+      <img src="./photos/02_ta_prohm_garden.jpg" alt="Ta Prohm Ruins" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Ta Prohm Ruins</span>
+        <span class="opacity-70 text-[10px]">04 / 06</span>
+      </div>
+    </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/04_studio_white_gown.jpg')">
+      <img src="./photos/04_studio_white_gown.jpg" alt="White Gown Portrait" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">White Gown Portrait</span>
+        <span class="opacity-70 text-[10px]">05 / 06</span>
+      </div>
+    </div>
+    <div class="scroll-3d-photo theme-photo-frame rounded-2xl overflow-hidden cursor-pointer transition-shadow" onclick="openLightbox('./photos/05_studio_pink.jpg')">
+      <img src="./photos/05_studio_pink.jpg" alt="Traditional Pink Khmer" class="w-full aspect-[4/5] object-cover block">
+      <div class="photo-caption px-3 py-1.5 text-[11px] flex justify-between items-center">
+        <span class="font-en-script text-base leading-none">Traditional Pink Khmer</span>
+        <span class="opacity-70 text-[10px]">06 / 06</span>
+      </div>
+    </div></div>
+      </div>
+
+      <!-- Gift KHQR (#sec-qr) -->
+      <div id="sec-qr" class="theme-card rounded-3xl p-5 space-y-3">
+        <img src="./assets/nb/nav_qr.png" class="w-10 h-10 mx-auto object-contain" alt="">
+        <h3 class="font-kh-royal text-lg accent-text">ចំណងដៃតាមរយៈ ABA KHQR</h3>
+        <p class="text-xs opacity-80">គាំទ្រទាំងប្រាក់រៀល និងដុល្លារ (KHR / USD)</p>
+        <div class="qr-scanner-wrap relative mx-auto w-56 rounded-2xl bg-white p-3 shadow-xl cursor-pointer overflow-hidden" onclick="openLightbox('./qr/ABA_KHQR_Vong.png')">
+          <img src="./qr/ABA_KHQR_Vong.png" class="w-full rounded-xl block" alt="ABA KHQR VORNRAINGSEY VONG">
+          <div class="qr-scan-line"></div>
+        </div>
+        <div class="font-bold text-sm accent-text">ABA Bank — VORNRAINGSEY VONG</div>
+        <div class="text-[11px] opacity-70">ចុចលើរូប QR ដើម្បីពង្រីក</div>
+      </div>
+
+      <!-- RSVP & Wish Wall (#sec-wish) -->
+      <div id="sec-wish" class="theme-card rounded-3xl p-5 space-y-3">
+        <img src="./assets/nb/nav_wish.png" class="w-10 h-10 mx-auto object-contain" alt="">
+        <h3 class="font-kh-royal text-lg accent-text">សារជូនពរ និងបញ្ជាក់ការចូលរួម</h3>
+        <form class="space-y-2.5 text-left" onsubmit="submitWish(event)">
+          <input id="wishName" required class="theme-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="ឈ្មោះរបស់អ្នក">
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="theme-input rounded-xl px-2 py-2 text-center cursor-pointer"><input type="radio" name="rsvpgo" value="ចូលរួម" checked> ចូលរួម</label>
+            <label class="theme-input rounded-xl px-2 py-2 text-center cursor-pointer"><input type="radio" name="rsvpgo" value="មិនបានចូលរួម"> មិនបានចូលរួម</label>
+          </div>
+          <textarea id="wishMsg" required rows="2" class="theme-input w-full rounded-xl px-3.5 py-2.5 text-sm" placeholder="សារជូនពរគូស្វាមីភរិយាថ្មី..."></textarea>
+          <button type="submit" class="cta-btn w-full py-2.5 rounded-full font-kh-royal text-sm cursor-pointer">ផ្ញើសារជូនពរ</button>
+        </form>
+        <div id="wishList" class="space-y-2 text-left pt-2"></div>
+      </div>
+
+      <!-- Thank You + Style Switcher Link -->
+      <div class="theme-card rounded-3xl p-5 space-y-2">
+        <h3 class="font-kh-royal text-base accent-text">សូមថ្លែងអំណរគុណ</h3>
+        <p class="text-xs leading-relaxed opacity-85">វត្តមាន និងពរជ័យដ៏ថ្លៃថ្លារបស់លោកអ្នក គឺជាកិត្តិយសដ៏ធំធេង និងជាសិរីមង្គលចំពោះយើងខ្ញុំទាំងអស់គ្នា។ សូមអរគុណ និងអរព្រះគុណជាអនេកប្បការ!</p>
+        <div class="font-en-script text-xl accent-text pt-1">Vong Vorn Raingsey &amp; Beang Sivcheng</div>
+        <div class="pt-2">
+          <a href="./styles.html" class="text-[11px] underline opacity-75 hover:opacity-100">← មើលម៉ូដសំបុត្រទាំង ៤ (Switch Style)</a>
+        </div>
+      </div>
+    </div>
+  
+        </div>
+        <div class="bottom-bar">
+          <button type="button" title="Date" onclick="scrollCardTo('#sec-calendar')"><img src="./assets/nb/nav_calendar.png" alt="Calendar"></button>
+          <button type="button" title="Location" onclick="scrollCardTo('#sec-location')"><img src="./assets/nb/nav_location.png" alt="Location"></button>
+          <button type="button" title="3D Gallery" onclick="scrollCardTo('#sec-gallery')"><img src="./assets/nb/nav_gallery.png" alt="Gallery"></button>
+          <button type="button" title="ABA KHQR" onclick="scrollCardTo('#sec-qr')"><img src="./assets/nb/nav_qr.png" alt="QR"></button>
+          <button type="button" title="Wish" onclick="scrollCardTo('#sec-wish')"><img src="./assets/nb/nav_wish.png" alt="Wish"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="lightbox" onclick="closeLightbox()"><img id="lightboxImg" src="" alt="Preview"></div>
+  <script>
+(function(){
+  'use strict';
+  const EVENT_DATE = new Date('2027-01-03T17:00:00+07:00');
+  const KH = '០១២៣៤៥៦៧៨៩';
+  const toKh = n => String(n).replace(/\d/g, d => KH[d]);
+  const STORAGE_KEY = 'wedding_vong_beang_wishes_v1';
+  const CANVAS_MODE = 'royal';
+
+  let currentPage = 1;
+  let envTimer = null;
+  let musicStarted = false;
+  let userMuted = false;
+  let fadeInt = null;
+
+  const song = document.getElementById('weddingSong');
+  const chime = document.getElementById('openChime');
+  const musicBtn = document.getElementById('musicBtn');
+
+  function updateMusicUi() {
+    if (!musicBtn) return;
+    const playing = song && !song.paused && !song.muted;
+    musicBtn.classList.toggle('music-playing', playing);
+    musicBtn.textContent = playing ? '♪' : '🔇';
+  }
+
+  function startAudio(withChime) {
+    if (withChime && chime && !userMuted) {
+      try { chime.currentTime = 0; chime.volume = 0.5; chime.play().catch(()=>{}); } catch {}
+    }
+    if (!song || userMuted) return;
+    if (!song.paused && musicStarted) { updateMusicUi(); return; }
+    song.muted = false;
+    song.volume = 0.08;
+    const p = song.play();
+    if (p && p.then) {
+      p.then(() => {
+        musicStarted = true;
+        updateMusicUi();
+        if (fadeInt) clearInterval(fadeInt);
+        let v = 0.08;
+        fadeInt = setInterval(() => {
+          v = Math.min(0.85, v + 0.06);
+          song.volume = v;
+          if (v >= 0.85) { clearInterval(fadeInt); fadeInt = null; }
+        }, 90);
+      }).catch(() => updateMusicUi());
+    }
+  }
+
+  window.toggleMusic = function () {
+    if (!song) return;
+    if (song.paused) { userMuted = false; startAudio(false); }
+    else { userMuted = true; if (fadeInt) clearInterval(fadeInt); song.pause(); updateMusicUi(); }
+  };
+
+  // Guest name from ?guest=
+  const gp = new URLSearchParams(window.location.search);
+  const gName = (gp.get('guest') || gp.get('to') || '').trim();
+  if (gName) {
+    const el = document.getElementById('guestNameDisplay');
+    if (el) el.textContent = gName;
+  }
+
+  // Open CTA: plays chime + Khmer wedding song continuously across 1 -> 2 -> 3 + triggers 3D cover/envelope transition
+  window.openInvitation = function () {
+    userMuted = false;
+    startAudio(true);
+    const p1 = document.getElementById('page-1');
+    if (p1) p1.classList.add('opening-3d');
+    setTimeout(() => {
+      if (p1) p1.classList.remove('opening-3d');
+      window.switchPage(2, true);
+    }, 950);
+  };
+
+  window.switchPage = function (n, ensureAudio) {
+    if (envTimer) { clearTimeout(envTimer); envTimer = null; }
+    if (ensureAudio) startAudio(false);
+    currentPage = n;
+    [1, 2, 3].forEach(i => {
+      const sec = document.getElementById('page-' + i);
+      const btn = document.getElementById('navBtn' + i);
+      if (sec) sec.classList.toggle('is-hidden', i !== n);
+      if (btn) btn.classList.toggle('active', i === n);
+    });
+    if (n === 2) {
+      const env = document.getElementById('env3dStage');
+      if (env) {
+        env.classList.remove('env-opened');
+        void env.offsetWidth;
+        setTimeout(() => env.classList.add('env-opened'), 350);
+      }
+      const pb = document.getElementById('envProgress');
+      if (pb) { pb.classList.remove('progress-run'); void pb.offsetWidth; pb.classList.add('progress-run'); }
+      envTimer = setTimeout(() => { if (currentPage === 2) window.switchPage(3, true); }, 5800);
+    }
+    if (n === 3) {
+      const sc = document.getElementById('cardScroller');
+      if (sc) { sc.scrollTop = 0; requestAnimationFrame(updateScroll3D); }
+      updateCountdown();
+    }
+  };
+
+  window.replayPage = () => window.switchPage(currentPage, false);
+
+  window.scrollCardTo = function (id) {
+    const sc = document.getElementById('cardScroller');
+    if (!sc) return;
+    const t = sc.querySelector(id);
+    if (t) sc.scrollTo({ top: Math.max(0, t.offsetTop - 24), behavior: 'smooth' });
+  };
+
+  // REAL-TIME 3D SCROLL-DRIVEN PHOTO PATTERN & CARD DEPTH
+  function updateScroll3D() {
+    const sc = document.getElementById('cardScroller');
+    if (!sc) return;
+    const rect = sc.getBoundingClientRect();
+    const midY = rect.top + rect.height * 0.5;
+    const cards = sc.querySelectorAll('.scroll-3d-photo');
+    cards.forEach((card, idx) => {
+      const r = card.getBoundingClientRect();
+      const cY = r.top + r.height * 0.5;
+      const norm = Math.max(-1.4, Math.min(1.4, (cY - midY) / (rect.height * 0.6)));
+      const absN = Math.abs(norm);
+      if (CANVAS_MODE === 'cyberpunk') {
+        const rx = (-norm * 20).toFixed(2);
+        const ry = ((idx % 2 === 0 ? 1 : -1) * norm * 14).toFixed(2);
+        const tz = ((1 - absN) * 32).toFixed(1);
+        const scVal = (1 - absN * 0.08).toFixed(3);
+        card.style.transform = 'perspective(900px) translateZ(' + tz + 'px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + scVal + ')';
+        card.style.opacity = String(Math.max(0.45, 1 - absN * 0.35));
+      } else if (CANVAS_MODE === 'royal') {
+        const rx = (-norm * 24).toFixed(2);
+        const scVal = (1 - absN * 0.1).toFixed(3);
+        const ty = (norm * -12).toFixed(1);
+        card.style.transform = 'perspective(1000px) translateY(' + ty + 'px) rotateX(' + rx + 'deg) scale(' + scVal + ')';
+        card.style.opacity = String(Math.max(0.5, 1 - absN * 0.3));
+      } else {
+        const rz = ((idx % 2 === 0 ? -1 : 1) * norm * 7).toFixed(2);
+        const ry = ((idx % 2 === 0 ? 1 : -1) * norm * 18).toFixed(2);
+        const scVal = (1 - absN * 0.09).toFixed(3);
+        card.style.transform = 'perspective(950px) rotateY(' + ry + 'deg) rotateZ(' + rz + 'deg) scale(' + scVal + ')';
+        card.style.opacity = String(Math.max(0.48, 1 - absN * 0.32));
+      }
+    });
+  }
+  const scrollerEl = document.getElementById('cardScroller');
+  if (scrollerEl) scrollerEl.addEventListener('scroll', () => requestAnimationFrame(updateScroll3D), { passive: true });
+
+  // Countdown
+  function updateCountdown() {
+    let diff = Math.max(0, EVENT_DATE - new Date());
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    const vals = { d, h, m, s };
+    document.querySelectorAll('[data-cd]').forEach(el => {
+      el.textContent = toKh(String(vals[el.dataset.cd]).padStart(2, '0'));
+    });
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Lightbox
+  window.openLightbox = src => {
+    const lb = document.getElementById('lightbox');
+    const im = document.getElementById('lightboxImg');
+    if (lb && im) { im.src = src; lb.classList.add('open'); }
+  };
+  window.closeLightbox = () => {
+    const lb = document.getElementById('lightbox');
+    if (lb) lb.classList.remove('open');
+  };
+
+  // Wishes
+  function loadWishes() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+  function renderWishes() {
+    const host = document.getElementById('wishList');
+    if (!host) return;
+    const list = loadWishes();
+    host.innerHTML = list.map(w => '<div class="wish-item rounded-xl p-3 text-xs"><div class="flex justify-between items-center mb-1"><span class="font-bold font-kh-royal">' + w.name + '</span><span class="px-2 py-0.5 rounded-full text-[10px] wish-badge">' + w.status + '</span></div><p class="opacity-90 leading-relaxed">' + w.msg + '</p></div>').join('');
+  }
+  window.submitWish = e => {
+    e.preventDefault();
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+    const n = document.getElementById('wishName'), m = document.getElementById('wishMsg');
+    const st = document.querySelector('input[name="rsvpgo"]:checked');
+    const list = loadWishes();
+    list.unshift({ name: esc(n.value.trim()), msg: esc(m.value.trim()), status: esc(st ? st.value : 'ចូលរួម') });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+    n.value = ''; m.value = ''; renderWishes();
+  };
+  renderWishes();
+
+  // Interactive 3D Pointer Tilt on Cover Hero Frame
+  const tiltEl = document.getElementById('coverTiltCard');
+  const vpEl = document.getElementById('phoneViewport');
+  if (tiltEl && vpEl) {
+    vpEl.addEventListener('pointermove', e => {
+      if (currentPage !== 1) return;
+      const r = vpEl.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      tiltEl.style.transform = 'perspective(900px) rotateY(' + (nx * 9).toFixed(2) + 'deg) rotateX(' + (-ny * 9).toFixed(2) + 'deg)';
+    });
+    vpEl.addEventListener('pointerleave', () => {
+      tiltEl.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // LIVE 3D CANVAS FX ENGINE (Different per theme!)
+  const cvs = document.getElementById('fxCanvas');
+  if (cvs) {
+    const ctx = cvs.getContext('2d');
+    let W = 390, H = 700;
+    function resizeCanvas() {
+      const r = vpEl.getBoundingClientRect();
+      W = cvs.width = Math.max(320, Math.round(r.width));
+      H = cvs.height = Math.max(560, Math.round(r.height));
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = Array.from({ length: 46 }, () => ({
+      x: Math.random(), y: Math.random(),
+      vy: 0.002 + Math.random() * 0.006,
+      vx: (Math.random() - 0.5) * 0.0015,
+      size: 1.5 + Math.random() * 3.5,
+      len: 18 + Math.random() * 44,
+      hue: Math.random(),
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    let t = 0;
+    function tick() {
+      t += 0.016;
+      ctx.clearRect(0, 0, W, H);
+
+      if (CANVAS_MODE === 'cyberpunk') {
+        // 3D Perspective Neon Grid Floor + Top-to-Bottom Laser Rain
+        const horizon = H * 0.64;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(0, 245, 255, 0.18)';
+        ctx.lineWidth = 1;
+        for (let i = -8; i <= 8; i++) {
+          ctx.beginPath();
+          ctx.moveTo(W * 0.5 + i * 16, horizon);
+          ctx.lineTo(W * 0.5 + i * 95, H);
+          ctx.stroke();
+        }
+        for (let j = 0; j < 10; j++) {
+          const p = ((j / 10) + (t * 0.22) % 0.1);
+          const y = horizon + Math.pow(p, 2.2) * (H - horizon);
+          ctx.strokeStyle = 'rgba(255, 43, 214, ' + (0.06 + p * 0.22) + ')';
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        }
+        // Top-to-bottom neon laser streaks
+        for (const pt of particles) {
+          pt.y += pt.vy * 1.4;
+          if (pt.y > 1.15) { pt.y = -0.15; pt.x = Math.random(); }
+          const px = pt.x * W, py = pt.y * H;
+          const col = pt.hue < 0.45 ? '0,245,255' : (pt.hue < 0.8 ? '255,43,214' : '255,212,76');
+          const g = ctx.createLinearGradient(px, py - pt.len, px, py);
+          g.addColorStop(0, 'rgba(' + col + ',0)');
+          g.addColorStop(1, 'rgba(' + col + ',0.9)');
+          ctx.strokeStyle = g;
+          ctx.lineWidth = pt.size * 0.55;
+          ctx.beginPath(); ctx.moveTo(px, py - pt.len); ctx.lineTo(px, py); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (CANVAS_MODE === 'royal') {
+        // 3D Golden Celestial Stardust & Shimmering Temple Motes Falling Top-to-Bottom
+        for (const pt of particles) {
+          pt.y += pt.vy * 0.75;
+          pt.x += Math.sin(t + pt.phase) * 0.0008;
+          if (pt.y > 1.1) { pt.y = -0.1; pt.x = Math.random(); }
+          const px = pt.x * W, py = pt.y * H;
+          const alpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3 + pt.phase));
+          const rad = ctx.createRadialGradient(px, py, 0, px, py, pt.size * 2.4);
+          rad.addColorStop(0, 'rgba(255, 250, 210, ' + alpha + ')');
+          rad.addColorStop(0.45, 'rgba(242, 196, 77, ' + (alpha * 0.65) + ')');
+          rad.addColorStop(1, 'rgba(242, 196, 77, 0)');
+          ctx.fillStyle = rad;
+          ctx.beginPath(); ctx.arc(px, py, pt.size * 2.4, 0, Math.PI * 2); ctx.fill();
+        }
+      } else {
+        // Flowing Crystal Aurora Ribbons + Falling Iridescent Diamonds
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath();
+          const baseY = H * (0.18 + k * 0.14);
+          ctx.moveTo(0, baseY);
+          for (let x = 0; x <= W; x += 24) {
+            const y = baseY + Math.sin(x * 0.012 + t * (0.8 + k * 0.3) + k) * 26;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, baseY + 90); ctx.lineTo(0, baseY + 90); ctx.closePath();
+          const grd = ctx.createLinearGradient(0, baseY - 25, W, baseY + 80);
+          grd.addColorStop(0, k === 0 ? 'rgba(167,139,250,0.16)' : (k === 1 ? 'rgba(244,114,182,0.14)' : 'rgba(56,189,248,0.13)'));
+          grd.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grd;
+          ctx.fill();
+        }
+        for (const pt of particles) {
+          pt.y += pt.vy * 0.85;
+          pt.x += Math.cos(t * 0.9 + pt.phase) * 0.0009;
+          if (pt.y > 1.1) { pt.y = -0.08; pt.x = Math.random(); }
+          const px = pt.x * W, py = pt.y * H, s = pt.size * 1.4;
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(t + pt.phase);
+          ctx.fillStyle = pt.hue < 0.5 ? 'rgba(255, 220, 245, 0.78)' : 'rgba(196, 232, 255, 0.82)';
+          ctx.beginPath();
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.7, 0); ctx.lineTo(0, s); ctx.lineTo(-s * 0.7, 0); ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  updateMusicUi();
+})();
+</script>
+</body>
+</html>
