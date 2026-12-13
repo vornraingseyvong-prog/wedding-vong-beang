@@ -1,0 +1,118 @@
+@font-face {
+    font-family: 'Kh-Battambang';
+    src: url('./fonts/Kh-Battambang.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-69062b4490a4d20a00a680bb {
+    font-family: 'Kh-Battambang', sans-serif !important;
+}
+@font-face {
+    font-family: 'Kh-Muol';
+    src: url('./fonts/Kh-Muol.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-69062b8e90a4d20a00a680bd {
+    font-family: 'Kh-Muol', sans-serif !important;
+}
+@font-face {
+    font-family: 'Lucida Sans';
+    src: url('./fonts/lucida%20sans.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-693c86408de772ed67bdfa72 {
+    font-family: 'Lucida Sans', sans-serif !important;
+}
+@font-face {
+    font-family: 'GreatVibes-Regular';
+    src: url('./fonts/GreatVibes-Regular.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-693c86578de772ed67bdfa74 {
+    font-family: 'GreatVibes-Regular', sans-serif !important;
+}
+@font-face {
+    font-family: 'Khmer OS Moul Pali';
+    src: url('./fonts/Moulpali.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-6943c7e37fe05413ce39dd89 {
+    font-family: 'Khmer OS Moul Pali', sans-serif !important;
+}
+@font-face {
+    font-family: 'Preahvihear';
+    src: url('./fonts/Preahvihear.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-6967d812de2e5bfff34af016 {
+    font-family: 'Preahvihear', sans-serif !important;
+}
+@font-face {
+    font-family: 'Taprom';
+    src: url('./fonts/Taprom.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-6967d842de2e5bfff34af01c {
+    font-family: 'Taprom', sans-serif !important;
+}
+@font-face {
+    font-family: 'Khmer Muol Regular';
+    src: url('./fonts/Khmer%20Muol%20Regular.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-6967e4bdde2e5bfff34af01e {
+    font-family: 'Khmer Muol Regular', sans-serif !important;
+}
+@font-face {
+    font-family: 'Khmer OS Moul';
+    src: url('./fonts/KhmerOSmuol.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-696ef800b16c21657001719d {
+    font-family: 'Khmer OS Moul', sans-serif !important;
+}
+@font-face {
+    font-family: 'NotoSerifKhmer-Bold';
+    src: url('./fonts/NotoSerifKhmer-Bold.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-696f67ac78a5ea35ca6b634e {
+    font-family: 'NotoSerifKhmer-Bold', sans-serif !important;
+}
+@font-face {
+    font-family: 'Khmer OS Siemreap';
+    src: url('./fonts/KhmerOS_siemreap.ttf') format('truetype');
+    font-display: swap;
+    font-weight: 400;
+}
+
+.font-69d7acb04e918ac0a4062817 {
+    font-family: 'Khmer OS Siemreap', sans-serif !important;
+}
+
+
+.font-kh-royal { font-family: 'Khmer OS Moul Pali', 'Khmer OS Moul', 'Khmer Muol Regular', serif !important; }
+.font-kh-moul  { font-family: 'Khmer OS Moul', 'Khmer Muol Regular', 'Kh-Muol', serif !important; }
+.font-kh-ornate { font-family: 'Taprom', 'Khmer OS Moul Pali', serif !important; }
+.font-kh-serif { font-family: 'NotoSerifKhmer-Bold', 'Khmer OS Siemreap', serif !important; }
+.font-en-script { font-family: 'GreatVibes-Regular', cursive !important; }
+.font-en-serif  { font-family: 'PlayfairDisplay-Bold', Georgia, serif !important; }
